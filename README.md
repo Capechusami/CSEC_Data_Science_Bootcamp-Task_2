@@ -1,151 +1,140 @@
-# 📘 CSEC Data Science Bootcamp — Task 3
+# 📊 Statistical Engineering & Simulation
 
-A professional two-part data science notebook that covers:
+A clean, educational Python project that implements core descriptive statistics from scratch and demonstrates Monte Carlo simulation for applied probability.
 
-- **Part 1:** Building a custom dataset in `pandas`
-- **Part 2:** End-to-end Titanic dataset analysis (`train.csv`)
+## 🚀 Project Overview
 
-This Colab project is structured to demonstrate both fundamentals and practical analytics workflow.
+This repository provides a lightweight Python toolkit for:
 
----
+- Calculating mean, median, mode, variance, and standard deviation from scratch
+- Handling even vs odd datasets for median computation
+- Detecting outliers using standard deviation thresholds
+- Simulating server crash probability using Monte Carlo methods
+- Testing all statistical calculations with a robust unit test suite
 
-## 🚀 Notebook Overview
+It allows users to explore both deterministic statistics and probabilistic simulations in Python without relying on external libraries like NumPy or pandas.
 
-### ✅ Part 1: Create Your Own Dataset (Foundation)
+## 🧠 Mathematical Logic
 
-In Part 1, a custom student performance dataset is created with:
+### Variance Formula
 
-- **5 columns** (`Name`, `Age`, `Department`, `Score`, `Graduated`)
-- **15 rows**
-- **Custom index** from `S1` to `S15`
+For a dataset $x_1, x_2, \dots, x_n$ with mean $\mu$:
 
-Learning outcomes:
-
-- Creating a `DataFrame` from dictionaries/lists
-- Applying custom row labels
-- Verifying shape and structure
-
-### ✅ Part 2: Titanic Dataset Analysis
-
-In Part 2, a complete analysis workflow is applied to the Titanic training dataset:
-
-1. **Data Exploration** (`head`, `info`, `describe`)
-2. **Data Cleaning** (missing values + dropping high-missing column)
-3. **Grouped Analysis** (`groupby` survival insights)
-4. **Filtering** key passenger groups
-5. **Insight Interpretation** from observed patterns
-
----
-
-## 🧠 Core Analytical Logic
-
-### Survival Rate Computation
-
-For a selected group, survival rate is:
+- Population variance:
 
 $$
-	ext{Survival Rate} = \frac{\text{Survivors in Group}}{\text{Total Passengers in Group}}
+\sigma^2 = \frac{\sum_{i=1}^{n}(x_i - \mu)^2}{n}
 $$
 
-Since `Survived` is binary (`0`, `1`), the group mean directly gives survival probability:
+- Sample variance (Bessel's correction):
 
-- `df.groupby("Sex")["Survived"].mean()`
-- `df.groupby("Pclass")["Survived"].mean()`
-- `df.groupby("AgeGroup")["Survived"].mean()`
+$$
+s^2 = \frac{\sum_{i=1}^{n}(x_i - \mu)^2}{n-1}
+$$
 
-### Data Cleaning Strategy
+Implementation detail:
 
-- `Age` missing values → filled with **median**
-- `Embarked` missing values → filled with **mode**
-- `Cabin` column → dropped due to many missing values
-- Duplicate rows → removed
+- `get_variance(is_sample=True)` computes sample variance
+- `get_variance(is_sample=False)` computes population variance
 
-### Age Group Engineering
+### Median (Even vs Odd Constraint)
 
-Age bands are created with `pd.cut()`:
+- Odd-length dataset: median is the middle value
+- Even-length dataset: median is the average of the two middle values
 
-- Child: 0–12
-- Teen: 13–18
-- Adult: 19–60
-- Senior: 61–100
+### Monte Carlo Simulation Logic
 
-This supports more interpretable survival comparisons.
+- Scenario: a server has a **4.5%** daily crash chance
+- `simulate_crashes(days)` simulates crashes across a given number of days
+- Simulated probability:
 
----
+$$
+	ext{Simulated Probability} = \frac{\text{Total Crashes}}{\text{Total Days}}
+$$
 
-## 📈 Key Insights (From Analysis)
+As the number of simulated days increases, the estimated probability tends to converge toward the theoretical value (Law of Large Numbers).
 
-1. **Females were much more likely to survive than males**
-    - Typical result: female ≈ `0.74`, male ≈ `0.19`
+⚠️ Caution: Using a small sample to predict yearly maintenance budgets can be misleading, because short-term randomness may not reflect long-term behavior.
 
-2. **Passenger class strongly affected survival**
-    - Typical result: Class 1 ≈ `0.63`, Class 2 ≈ `0.47`, Class 3 ≈ `0.24`
+## 🗂️ Repository Structure
 
-3. **Children had better survival rates than adults/seniors**
-    - Consistent with historical evacuation priority patterns
-
-4. **Highest survival profile**
-    - Female + 1st Class + Child (often near complete survival in this dataset subset)
-
----
-
-## ⚙️ Run in Google Colab
-
-1. Open a new Colab notebook
-2. Copy the Part 1 and Part 2 code blocks
-3. Upload `train.csv` when running Part 2
-4. Execute cells in order
-
-If needed in Colab:
-
-```python
-import pandas as pd
+```text
+statistical_engine/
+├── data/
+│   └── sample_salaries.json
+├── src/
+│   ├── __init__.py
+│   ├── stat_engine.py
+│   └── monte_carlo.py
+├── tests/
+│   ├── __init__.py
+│   └── test_stat_engine.py
+├── main.py
+└── README.md
 ```
 
----
+### File Guide
 
-## 💻 Run Locally (Optional)
+- `main.py`: Demo entry point for Monte Carlo simulation and descriptive statistics
+- `src/stat_engine.py`: Core `StatEngine` class with mean, median, mode, variance, standard deviation, and outlier detection
+- `src/monte_carlo.py`: Monte Carlo server crash simulation
+- `tests/test_stat_engine.py`: Unit tests for statistical correctness and edge cases
+- `data/sample_salaries.json`: Example dataset
+- `src/__init__.py` and `tests/__init__.py`: Package marker files
+
+## ⚙️ Setup Instructions
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Capechusami/CSEC_Data_Science_Bootcamp-Task_2.git
+cd statistical_engine
+```
+
+### 2. Optional: Create and Activate a Virtual Environment
+
+Windows (PowerShell):
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install pandas
 ```
 
-Run Part 1:
+### 3. Run the Project Demo
 
-```powershell
-python Task3_Part1.py
+```bash
+python main.py
 ```
 
-Run Part 2:
+## 🧪 Testing
 
-```powershell
-cd Task3_Titanic
-python Task3_Part2.py
+Run the test suite:
+
+```bash
+python tests/test_stat_engine.py
 ```
 
----
+Alternative using unittest discovery:
 
-## 🛠️ Troubleshooting
+```bash
+python -m unittest discover -s tests
+```
 
-### `FileNotFoundError: train.csv`
+Expected output:
 
-Cause: The file is not in the current working directory.
+```text
+Ran 7 tests ...
+OK
+```
 
-Fix options:
+## ✅ Acceptance Criteria Checklist
 
-- In Colab: upload `train.csv` to session files
-- Locally: run from `Task3_Titanic` folder or use full file path
-
----
-
-## ✅ Completion Checklist
-
-- [x] Created a 15-row, 5-column custom dataset with custom index
-- [x] Loaded Titanic training data
-- [x] Performed `head`, `info`, and `describe` exploration
-- [x] Cleaned missing values and removed unnecessary column
-- [x] Computed survival metrics by gender, class, and age group
-- [x] Filtered high-interest groups (female survivors, children survivors, 1st class survivors)
-- [x] Documented clear, data-driven insights
+- [x] Computes mean correctly for odd-length lists
+- [x] Computes mean correctly for even-length lists
+- [x] Computes median correctly for odd-length lists
+- [x] Computes median correctly for even-length lists
+- [x] Passes empty list handling (raises `ValueError`)
+- [x] Accurately calculates sample variance vs population variance
+- [x] Computes standard deviation correctly
+- [x] Includes type validation for invalid inputs
+- [x] Includes Monte Carlo simulation for probabilistic modeling
